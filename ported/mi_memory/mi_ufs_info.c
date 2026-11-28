@@ -6,7 +6,7 @@
 #include <scsi/scsi.h>
 #include <scsi/scsi_host.h>
 #include <scsi/scsi_common.h>
-#include <asm/unaligned.h>
+#include <linux/unaligned.h>
 #include "mi_memory_sysfs.h"
 #include "mem_interface.h"
 #ifndef QUERY_DESC_HEALTH_DEF_SIZE

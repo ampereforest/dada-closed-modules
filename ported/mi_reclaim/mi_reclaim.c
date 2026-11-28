@@ -1,3 +1,4 @@
+#include <linux/version.h>
 // SPDX-License-Identifier: GPL-2.0
 /*
  * mi_reclaim: Xiaomi "Memory reclaim optimization module" (staging).
@@ -712,7 +713,11 @@ static ssize_t event_store(struct kobject *kobj, struct kobj_attribute *attr,
 	target = (unsigned long)(mb << 20) >> PAGE_SHIFT;
 	iters = mb / 10;
 	for (loops = 0; loops < iters; loops++) {
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 12, 0)
+		unsigned long r = try_to_free_mem_cgroup_pages(NULL, 2560, GFP_KERNEL, 2, NULL);
+#else
 		unsigned long r = try_to_free_mem_cgroup_pages(NULL, 2560, GFP_KERNEL, 2);
+#endif
 
 		reclaimed += r;
 		if (r < 1280 || reclaimed > target)

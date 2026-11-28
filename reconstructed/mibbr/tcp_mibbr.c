@@ -1,3 +1,4 @@
+#include <linux/version.h>
 // SPDX-License-Identifier: Dual BSD/GPL
 /* Reconstructed from the stock mibbr.ko (Xiaomi 15 "dada") by reverse engineering; not original source. */
 #include <linux/btf.h>
@@ -1048,7 +1049,11 @@ static void bbr_update_model(struct sock *sk, const struct rate_sample *rs)
 	bbr_update_gains(sk);
 }
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 12, 0)
+__bpf_kfunc static void mibbr_main(struct sock *sk, u32 ack, int flag, const struct rate_sample *rs)
+#else
 __bpf_kfunc static void mibbr_main(struct sock *sk, const struct rate_sample *rs)
+#endif
 {
 	struct tcp_sock *tp = tcp_sk(sk);
 	struct bbr *bbr = inet_csk_ca(sk);

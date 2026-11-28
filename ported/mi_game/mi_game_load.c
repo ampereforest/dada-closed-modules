@@ -176,7 +176,7 @@ void delete_game_load_proc(void)
 	proc_remove(game_load_dir);
 }
 
-int proc_glk_dointvec(struct ctl_table *table, int write, void *buffer, size_t *lenp, loff_t *ppos,
+int proc_glk_dointvec(const struct ctl_table *table, int write, void *buffer, size_t *lenp, loff_t *ppos,
 			     proc_handler *handler)
 {
 	static DEFINE_MUTEX(mutex);
@@ -207,7 +207,7 @@ out:
 	return ret;
 }
 
-static int proc_glk_dotload(struct ctl_table *table, int write, void *buffer, size_t *lenp, loff_t *ppos)
+static int proc_glk_dotload(const struct ctl_table *table, int write, void *buffer, size_t *lenp, loff_t *ppos)
 {
 	int ret = proc_glk_dointvec(table, write, buffer, lenp, ppos, NULL);
 
@@ -220,7 +220,7 @@ static int proc_glk_dotload(struct ctl_table *table, int write, void *buffer, si
 	return ret;
 }
 
-static int proc_glk_dofreq(struct ctl_table *table, int write, void *buffer, size_t *lenp, loff_t *ppos)
+static int proc_glk_dofreq(const struct ctl_table *table, int write, void *buffer, size_t *lenp, loff_t *ppos)
 {
 	int ret = proc_glk_dointvec(table, write, buffer, lenp, ppos, NULL);
 

@@ -1,3 +1,4 @@
+#include <linux/version.h>
 #include "llm_common.h"
 
 struct llm_dfx_t dfx __aligned(8);
@@ -1552,7 +1553,9 @@ static __used unsigned int calculate_fragmentation_score(unsigned int order)
 	unsigned int score = 0;
 	struct zone *zone;
 
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 12, 0)
 	_Static_assert(offsetof(struct pglist_data, node_id) == 0x2100, "node_id");
+#endif
 	llm_for_each_zone(zone) {
 		if (contig_page_data.node_id || !populated_zone(zone))
 			continue;

@@ -30,7 +30,7 @@
 #include <mca/common/mca_parse_dts.h>
 #include <mca/smartchg/smart_chg_class.h>
 #include <linux/unistd.h>
-#include <asm/unaligned.h>	/* G14g: get_unaligned_le32 of the new read-only getters */
+#include <linux/unaligned.h>	/* G14g: get_unaligned_le32 of the new read-only getters */
 #include <mca/common/mca_sysfs.h>
 #include <mca/common/mca_hwid.h>
 #include <mca/common/mca_event.h>

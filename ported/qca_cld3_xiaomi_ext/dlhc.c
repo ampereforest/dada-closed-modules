@@ -47,7 +47,7 @@
 #include <linux/tcp.h>
 #include <linux/udp.h>
 #include <net/checksum.h>
-#include <asm/unaligned.h>
+#include <linux/unaligned.h>
 
 #define DL_TYPE_UNCOMPRESSED_TCP	0x70
 #define DL_TYPE_COMPRESSED_TCP		0x80

@@ -116,7 +116,7 @@ void tracing_mark_write(int pid, char* counter, long scale){
 }
 
 
-static int yield_penaty(struct ctl_table *table, int write,
+static int yield_penaty(const struct ctl_table *table, int write,
 		void __user *buffer, size_t *lenp,
 		loff_t *ppos)
 {

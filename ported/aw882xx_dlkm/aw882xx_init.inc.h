@@ -585,7 +585,7 @@ static __always_inline void aw_pid_2055_dev_check(struct aw_device *aw_dev)
 	usleep_range(3000, 3010);
 }
 
-#include <asm/unaligned.h>
+#include <linux/unaligned.h>
 noinline void aw_dev_init_cmm(struct aw_device *aw_dev);
 #include "g3n_cmm.inc.h"
 

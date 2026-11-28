@@ -53,7 +53,7 @@
 #include <linux/irqchip.h>
 #include <linux/irqchip/arm-gic-common.h>
 #include <linux/irqchip/arm-gic-v3.h>
-#include <linux/irqchip/irq-partition-percpu.h>
+/* irq-partition-percpu.h removed in 6.12 */
 
 #include <asm/cputype.h>
 #include <asm/exception.h>

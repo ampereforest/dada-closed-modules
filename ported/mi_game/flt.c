@@ -226,7 +226,7 @@ module_param_cb(flt_cur_cal_cid, &param_ops_flt_cur_cal_cid, NULL, 0644);
 static const struct kernel_param_ops param_ops_flt_target_check = { .set = set_flt_target_check, .get = get_flt_target_check };
 module_param_cb(flt_target_delta, &param_ops_flt_target_check, NULL, 0644);
 
-int proc_flt_dointvec(struct ctl_table *table, int write, void *buffer, size_t *lenp, loff_t *ppos,
+int proc_flt_dointvec(const struct ctl_table *table, int write, void *buffer, size_t *lenp, loff_t *ppos,
 			     proc_handler *handler)
 {
 	static DEFINE_MUTEX(mutex);
@@ -257,7 +257,7 @@ out:
 	return ret;
 }
 
-static int proc_flt_dotload(struct ctl_table *table, int write, void *buffer, size_t *lenp, loff_t *ppos)
+static int proc_flt_dotload(const struct ctl_table *table, int write, void *buffer, size_t *lenp, loff_t *ppos)
 {
 	int ret = proc_flt_dointvec(table, write, buffer, lenp, ppos, NULL);
 
@@ -271,7 +271,7 @@ static int proc_flt_dotload(struct ctl_table *table, int write, void *buffer, si
 	return ret;
 }
 
-static int proc_flt_dofreq(struct ctl_table *table, int write, void *buffer, size_t *lenp, loff_t *ppos)
+static int proc_flt_dofreq(const struct ctl_table *table, int write, void *buffer, size_t *lenp, loff_t *ppos)
 {
 	int ret = proc_flt_dointvec(table, write, buffer, lenp, ppos, NULL);
 

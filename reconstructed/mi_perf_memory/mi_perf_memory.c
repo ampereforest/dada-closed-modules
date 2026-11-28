@@ -1,3 +1,4 @@
+#include <linux/version.h>
 // SPDX-License-Identifier: GPL-2.0
 /* Reconstructed from the stock mi_perf_memory.ko (Xiaomi 15 "dada") by reverse engineering; not original source. */
 #include <linux/module.h>
@@ -201,7 +202,11 @@ void do_reclaim(int reclaim_total)
 	loops = reclaim_total / 10;
 	start = ktime_get();
 	for (i = 0; i < loops;) {
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 12, 0)
+		nr = try_to_free_mem_cgroup_pages(NULL, 2560, GFP_KERNEL, MEMCG_RECLAIM_MAY_SWAP, NULL);
+#else
 		nr = try_to_free_mem_cgroup_pages(NULL, 2560, GFP_KERNEL, MEMCG_RECLAIM_MAY_SWAP);
+#endif
 		reclaimed += nr;
 		i++;
 		if (nr < 1280) {

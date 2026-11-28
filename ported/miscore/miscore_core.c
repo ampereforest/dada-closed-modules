@@ -710,7 +710,7 @@ static struct nf_hook_ops miscore_hooks[] = {
 	},
 };
 
-static int proc_miscore_enable(struct ctl_table *table, int write, void *buffer,
+static int proc_miscore_enable(const struct ctl_table *table, int write, void *buffer,
 			       size_t *lenp, loff_t *ppos)
 {
 	int ret = proc_dointvec(table, write, buffer, lenp, ppos);
