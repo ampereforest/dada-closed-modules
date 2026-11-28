@@ -508,7 +508,7 @@ static ssize_t power_debug_show (const struct class *cls, const struct class_att
 static ssize_t power_mode_show (const struct class *cls, const struct class_attribute *attr, char *buf)
 {
 	int enable = 0;
-    if (0< gpower_mode < POWER_MODE_MAX)
+    if (0 < gpower_mode && gpower_mode < POWER_MODE_MAX)
 		enable = scnprintf(buf, PAGE_SIZE, "%d\n", gpower_mode);
 	return enable;
 }
@@ -519,7 +519,7 @@ static ssize_t power_mode_store(const struct class *cls, const struct class_attr
 	unsigned long val;
 	if (kstrtoul(buf, 10, &val))
 		return -EINVAL;
-    if (0< val < POWER_MODE_MAX)
+    if (0 < val && val < POWER_MODE_MAX)
 		gpower_mode = val;
 
 	return count;

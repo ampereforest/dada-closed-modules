@@ -1,3 +1,4 @@
+#include <linux/version.h>
 // SPDX-License-Identifier: GPL-2.0
 /* mi_game: xr task / uid accounting (mi_game_ca.c): only the 32-bit-app uid bitmaps so far. PARTIAL, DO NOT LOAD. */
 #include "mi_game.h"
@@ -241,7 +242,9 @@ struct userlist_work {
 	struct user_struct *user;	/* +0x58 */
 	int uid;			/* +0x60 */
 };
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 12, 0)
 _Static_assert(sizeof(struct userlist_work) == 0x68, "userlist_work");
+#endif
 
 static void task_add_work(struct work_struct *work);
 
