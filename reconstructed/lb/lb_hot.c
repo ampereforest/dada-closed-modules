@@ -1,3 +1,4 @@
+#include <linux/version.h>
 // SPDX-License-Identifier: GPL-2.0
 /* Reconstructed from the stock lb.ko by reverse engineering; not original source. (hot pte snapshot/preread) */
 /* the stock build keeps xa_insert() (a header inline) out of line: provide a noinline copy below */
@@ -136,7 +137,9 @@ noinline int lb_hot_init(void)
 	atomic_set(&g_hot_mps.nr_alloc_segs, 0);
 	atomic_set(&g_hot_mps.nr_alloc_mps_recs, 0);
 	g_hot_mps.stat.min_swapin_time = LLONG_MAX;
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 12, 0)
 	register_trace_android_vh_mmput_mm(mps_rec_mmput_hook, NULL);
+#endif
 	return 0;
 }
 
@@ -145,7 +148,9 @@ noinline void lb_hot_exit(void)
 	struct mps_rec *rec, *next;
 
 	LB_I(869, "exit");
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 12, 0)
 	unregister_trace_android_vh_mmput_mm(mps_rec_mmput_hook, NULL);
+#endif
 	spin_lock(&g_hot_mps.lock);
 	list_for_each_entry_safe(rec, next, &g_hot_mps.rec_list, list)
 		mps_unlink_rec_locked(rec->mm);

@@ -59,7 +59,7 @@ static void add_data_to_dump_region(void *data, char *name, size_t region_size)
 	memcpy(buffer_start, data, region_size);
 
 	/* Add data to minidump table */
-	strlcpy(md_entry.name, name, sizeof(md_entry.name));
+	strscpy(md_entry.name, name, sizeof(md_entry.name));
 	md_entry.virt_addr = (uintptr_t)buffer_start;
 	md_entry.phys_addr = virt_to_phys(buffer_start);
 	md_entry.size = region_size;

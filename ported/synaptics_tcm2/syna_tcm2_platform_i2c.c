@@ -1025,7 +1025,7 @@ static int syna_i2c_probe(struct i2c_client *i2c,
  * @return
  *    on success, 0; otherwise, negative value on error.
  */
-static int syna_i2c_remove(struct i2c_client *i2c)
+static void syna_i2c_remove(struct i2c_client *i2c)
 {
 	struct syna_hw_attn_data *attn = &syna_i2c_hw_if.bdata_attn;
 	struct syna_hw_bus_data *bus = &syna_i2c_hw_if.bdata_io;
@@ -1044,7 +1044,7 @@ static int syna_i2c_remove(struct i2c_client *i2c)
 	syna_i2c_device->dev.platform_data = NULL;
 	platform_device_unregister(syna_i2c_device);
 
-	return 0;
+	return;
 }
 
 /**

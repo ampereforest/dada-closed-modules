@@ -473,10 +473,10 @@ static __always_inline void pwm_fan_cleanup(struct platform_device *pdev)
 	}
 }
 
-static int pwm_fan_remove(struct platform_device *pdev)
+static void pwm_fan_remove(struct platform_device *pdev)
 {
 	pwm_fan_cleanup(pdev);
-	return 0;
+	return;
 }
 
 static void pwm_fan_shutdown(struct platform_device *pdev)

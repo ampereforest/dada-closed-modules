@@ -229,8 +229,7 @@ static struct ctl_table penalty_table[] =
 		.proc_handler	= yield_penaty,
 		.extra1		= SYSCTL_ZERO,
 		.extra2		= &large_penalty,
-	},
-	{ }
+	}
 };
 
 static void penalty_init_sysctl(void)

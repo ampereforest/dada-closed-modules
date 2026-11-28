@@ -1101,7 +1101,7 @@ static int mitee_msgq_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mitee_msgq_remove(struct platform_device *pdev)
+static void mitee_msgq_remove(struct platform_device *pdev)
 {
 	struct mitee_msgq_dev *qdev = platform_get_drvdata(pdev);
 	struct mitee_recv_queue *rx = qdev->rx;
@@ -1129,9 +1129,9 @@ static int mitee_msgq_remove(struct platform_device *pdev)
 		kfree(rx);
 		kfree(f);
 	}
-	return 0;
+	return;
 out:
-	return 0;
+	return;
 }
 
 static const struct of_device_id mitee_msgq_match[] = {

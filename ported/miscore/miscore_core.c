@@ -734,8 +734,7 @@ static struct ctl_table miscore_sysctl_table[] = {
 		.maxlen = sizeof(int),
 		.mode = 0600,
 		.proc_handler = proc_dointvec,
-	},
-	{ }
+	}
 };
 
 static int register_miscore_sysctl(void)

@@ -364,10 +364,10 @@ static int strategy_pd_auth_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int strategy_pd_auth_remove(struct platform_device *pdev)
+static void strategy_pd_auth_remove(struct platform_device *pdev)
 {
 	strategy_pd_auth_remove_group(&pdev->dev);
-	return 0;
+	return;
 }
 
 static void strategy_pd_auth_shutdown(struct platform_device *pdev)

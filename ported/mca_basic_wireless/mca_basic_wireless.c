@@ -4717,10 +4717,10 @@ static int basic_wireless_class_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int basic_wireless_class_remove(struct platform_device *pdev)
+static void basic_wireless_class_remove(struct platform_device *pdev)
 {
 	strategy_wireless_remove_group(&pdev->dev);
-	return 0;
+	return;
 }
 
 static void basic_wireless_class_shutdown(struct platform_device *pdev)

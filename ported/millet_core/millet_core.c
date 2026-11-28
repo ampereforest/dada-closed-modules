@@ -630,7 +630,7 @@ int init_millet_subsystem(int type)
 	if (millet_sk.mod[type].init)
 		millet_sk.mod[type].init(&millet_sk);
 
-	strlcpy(millet_sk.mod[type].name, NAME_ARRAY[type], NAME_MAXLEN);
+	strscpy(millet_sk.mod[type].name, NAME_ARRAY[type], NAME_MAXLEN);
 	return RET_OK;
 }
 EXPORT_SYMBOL_GPL(init_millet_subsystem);

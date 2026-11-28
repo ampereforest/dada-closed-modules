@@ -1,3 +1,4 @@
+#include <linux/version.h>
 // SPDX-License-Identifier: GPL-2.0
 /* Reconstructed from the stock lb.ko by reverse engineering; not original source. (module glue, ioctl, init) */
 #include "lb.h"
@@ -111,7 +112,9 @@ static inline void lb_chrdev_unregister(void)
 static void lb_cold_exit(void)
 {
 	unregister_trace_android_vh_filemap_read(mi_lb_page_collect_on_readfile, NULL);
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 12, 0)
 	unregister_trace_android_vh_filemap_map_pages_range(mi_lb_page_collect_on_pagefault, NULL);
+#endif
 	unregister_trace_android_vh_do_async_mmap_readahead(mi_lb_skip_async_mmap_readahead, NULL);
 	unregister_trace_android_vh_should_fault_around(should_skip_fault_around, NULL);
 	unregister_trace_android_vh_ra_tuning_max_page(adjust_readahead, NULL);
@@ -328,12 +331,14 @@ static inline int mi_lb_register_hooks(void)
 		LB_E(92, "register hook mi_lb_page_collect_on_readfile failed");
 		return ret;
 	}
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 12, 0)
 	ret = register_trace_android_vh_filemap_map_pages_range(mi_lb_page_collect_on_pagefault, NULL);
 	if (ret) {
 		LB_E(99, "register hook mi_lb_page_collect_on_pagefault failed");
 		unregister_trace_android_vh_filemap_read(mi_lb_page_collect_on_readfile, NULL);
 		return ret;
 	}
+#endif
 	ret = register_trace_android_vh_do_async_mmap_readahead(mi_lb_skip_async_mmap_readahead, NULL);
 	if (ret)
 		LB_E(106, "register hook mi_lb_page_collect_on_pagefault failed");

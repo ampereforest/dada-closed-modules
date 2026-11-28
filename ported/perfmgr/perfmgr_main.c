@@ -371,10 +371,10 @@ static int perfmgr_resume(struct device *dev)
 {
 	return 0;
 }
-static int perfmgr_remove(struct platform_device *dev)
+static void perfmgr_remove(struct platform_device *dev)
 {
 
-	return 0;
+	return;
 }
 static struct platform_driver perfmgr_driver = {
 	.probe = perfmgr_probe,

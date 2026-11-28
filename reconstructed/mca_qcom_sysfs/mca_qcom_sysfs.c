@@ -733,13 +733,13 @@ static int mca_qcom_sysfs_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mca_qcom_sysfs_remove(struct platform_device *pdev)
+static void mca_qcom_sysfs_remove(struct platform_device *pdev)
 {
 	struct mca_qcom_sysfs *qcom_sysfs = platform_get_drvdata(pdev);
 
 	class_unregister(&qcom_sysfs->mca_qcom_class);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id match_table[] = {

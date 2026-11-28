@@ -1162,7 +1162,7 @@ static int xiaomi_touch_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int xiaomi_touch_remove(struct platform_device *pdev)
+static void xiaomi_touch_remove(struct platform_device *pdev)
 {
 #line 1144
 	LOG_INFO("enter");
@@ -1177,7 +1177,7 @@ static int xiaomi_touch_remove(struct platform_device *pdev)
 #endif
 #line 1154
 	LOG_INFO("over");
-	return 0;
+	return;
 }
 
 #if defined(TOUCH_PLATFORM_XRING)

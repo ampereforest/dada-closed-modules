@@ -2606,14 +2606,14 @@ put_dev_out:
 	return ret;
 }
 
-static int sipa_remove(struct platform_device *pdev)
+static void sipa_remove(struct platform_device *pdev)
 {
 	int ret = 0;
 	sipa_dev_t *si_pa = NULL;
 
 	if (NULL == pdev) {
 		pr_err("[  err][%s] %s: pdev is NULL !!! \n", LOG_FLAG, __func__);
-		return -ENODEV;
+		return;
 	}
 
 	pr_debug("[debug][%s] %s: remove \n", LOG_FLAG, __func__);
@@ -2621,13 +2621,12 @@ static int sipa_remove(struct platform_device *pdev)
 	si_pa = (sipa_dev_t *)dev_get_drvdata(&pdev->dev);
 	if (NULL == si_pa) {
 		pr_err("[  err][%s] %s: si_pa is NULL \n", LOG_FLAG, __func__);
-		return 0;
+		return;
 	}
 
 	ret = sipa_suspend(si_pa);
 	if (0 != ret) {
-		pr_err("[  err][%s] %s: si_pa_dev_remove return : %d \n",
-			LOG_FLAG, __func__, ret);
+		pr_err("[  err][%s] %s: si_pa_dev_remove return;
 	}
 
 	sipa_param_release();
@@ -2639,7 +2638,7 @@ static int sipa_remove(struct platform_device *pdev)
 
 	put_sipa_dev(si_pa);
 
-	return 0;
+	return;
 }
 
 static void sipa_shutdown(struct platform_device *pdev)

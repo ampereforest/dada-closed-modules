@@ -267,7 +267,7 @@ static int xiaomi_wifi_gpio_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int xiaomi_wifi_gpio_remove(struct platform_device *pdev)
+static void xiaomi_wifi_gpio_remove(struct platform_device *pdev)
 {
 	struct ant_gpio_data *ant_data = platform_get_drvdata(pdev);
 
@@ -276,7 +276,7 @@ static int xiaomi_wifi_gpio_remove(struct platform_device *pdev)
 	device_init_wakeup(&pdev->dev, false);
 
 	pr_info("%s cn version, exit gpio-testing\n", __func__);
-	return 0;
+	return;
 }
 
 static const struct of_device_id gpio_testing_mode_of_match[] = {

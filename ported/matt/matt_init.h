@@ -171,8 +171,7 @@ static struct ctl_table matt_table[] = {
 	MATT_INT("bbr_init_cwnd_opt", bbr_init_cwnd_opt),
 	MATT_INT("bbr_avoid_burst", bbr_avoid_burst),
 	MATT_INT("bbr_cwnd_limit_factor", bbr_cwnd_limit_factor),
-	MATT_INT("bbr_cap_rtt_factor", bbr_cap_rtt_factor),
-	{}
+	MATT_INT("bbr_cap_rtt_factor", bbr_cap_rtt_factor)
 };
 static struct ctl_table_header *matt_sysctl_header;
 

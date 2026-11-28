@@ -793,9 +793,9 @@ static const struct of_device_id match_table[] = {
 	{},
 };
 
-static int mca_path_control_remove(struct platform_device *pdev)
+static void mca_path_control_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static void mca_path_control_shutdown(struct platform_device *pdev)

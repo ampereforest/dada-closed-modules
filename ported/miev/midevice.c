@@ -354,7 +354,7 @@ static int __init miev_init_module(void)
 	#if (KERNEL_VERSION(6, 3, 0) <= LINUX_VERSION_CODE)
 		miev_dev->my_class = class_create(DEV_NAME);
 	#else
-		miev_dev->my_class = class_create(THIS_MODULE, DEV_NAME);
+		miev_dev->my_class = class_create(DEV_NAME);
 	#endif
 	if (IS_ERR(miev_dev->my_class)) {
 		pr_err("class create failed!");

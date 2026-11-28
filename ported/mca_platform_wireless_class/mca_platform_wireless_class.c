@@ -1249,9 +1249,9 @@ static int platform_wireless_class_probe(struct platform_device *pdev)
 
 }
 
-static int platform_wireless_class_remove(struct platform_device *pdev)
+static void platform_wireless_class_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static void platform_wireless_class_shutdown(struct platform_device *pdev)

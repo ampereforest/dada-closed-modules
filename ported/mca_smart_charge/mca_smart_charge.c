@@ -1908,7 +1908,7 @@ static int smart_charge_probe(struct platform_device *pdev)
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 6, 9))
 	info->smart_charge_class = class_create("smart_charge");
 #else
-	info->smart_charge_class = class_create(THIS_MODULE, "smart_charge");
+	info->smart_charge_class = class_create("smart_charge");
 #endif
 	if (!info->smart_charge_class) {
 #line 1845
@@ -1945,7 +1945,7 @@ error1:
 	return -1;
 }
 
-static int smart_charge_remove(struct platform_device *pdev)
+static void smart_charge_remove(struct platform_device *pdev)
 {
 	struct smart_charge_info *info = platform_get_drvdata(pdev);
 
@@ -1956,7 +1956,7 @@ static int smart_charge_remove(struct platform_device *pdev)
 	smart_charge_sysfs_remove_group(&pdev->dev);
 	mca_event_block_notify_unregister(MCA_EVENT_TYPE_PANEL, &info->panel_nb);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id match_table[] = {

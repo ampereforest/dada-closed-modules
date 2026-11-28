@@ -78,7 +78,7 @@ static int __init hardware_info_to_dump_init(void)
 		goto build_fail;
 	}
 
-	strlcpy(md_entry.name, "HARDW_INFO", sizeof(md_entry.name));
+	strscpy(md_entry.name, "HARDW_INFO", sizeof(md_entry.name));
 	md_entry.virt_addr = (uintptr_t)hardwareinfo_buff;
 	md_entry.phys_addr = virt_to_phys(hardwareinfo_buff);
 	md_entry.size = MAX_HARDWAREINFO_LEN;

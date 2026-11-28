@@ -211,10 +211,10 @@ static int mca_lpd_detect_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mca_lpd_detect_remove(struct platform_device *pdev)
+static void mca_lpd_detect_remove(struct platform_device *pdev)
 {
 	lpd_sysfs_remove_group(&pdev->dev);
-	return 0;
+	return;
 }
 
 static void mca_lpd_detect_shutdown(struct platform_device *pdev)

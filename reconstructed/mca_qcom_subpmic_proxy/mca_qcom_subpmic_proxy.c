@@ -1221,9 +1221,9 @@ err:
 	return ret;
 }
 
-static int qcom_subpmic_remove(struct platform_device *pdev)
+static void qcom_subpmic_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static void qcom_subpmic_shutdown(struct platform_device *pdev)
