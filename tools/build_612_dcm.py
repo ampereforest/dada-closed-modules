@@ -196,6 +196,8 @@ def main():
     ap.add_argument("--out-dir", required=True, type=Path)
     ap.add_argument("--extra-symvers", action="append", default=[])
     ap.add_argument("--extra-inc", action="append", default=[])
+    ap.add_argument("--nostdinc-inc", action="append", default=[])
+    ap.add_argument("--autoconf", type=Path, default=None)
     ap.add_argument("--jobs", default=str(os.cpu_count() or 4))
     ap.add_argument("--modules", nargs="*", default=None)
     args = ap.parse_args()
@@ -207,8 +209,21 @@ def main():
     log_dir = out_dir / "logs"
     log_dir.mkdir(parents=True, exist_ok=True)
 
-    symvers_chain = [Path(s).resolve() for s in args.extra_symvers if Path(s).exists()]
+    # Never duplicate kout/Module.symvers in KBUILD_EXTRA_SYMBOLS (Kbuild loads it automatically)
+    kout_sym = (kout / "Module.symvers").resolve()
+    symvers_chain = [
+        Path(s).resolve() for s in args.extra_symvers
+        if Path(s).exists() and Path(s).resolve() != kout_sym
+    ]
     extra_incs = [Path(i).resolve() for i in args.extra_inc if Path(i).exists()]
+    nostdinc_parts = ["-nostdinc"]
+    for ni in args.nostdinc_inc:
+        p = Path(ni).resolve()
+        if p.exists():
+            nostdinc_parts.append(f"-I{p}")
+    if args.autoconf and args.autoconf.exists():
+        nostdinc_parts.append(f"-include {args.autoconf.resolve()}")
+    nostdinc_str = " ".join(nostdinc_parts)
     # Add common DCM provider header dirs
     for hdir in ("ported/plat_common", "ported/millet_core", "ported/millet_core/uapi",
                  "ported/binder_gki", "ported/minet", "ported/miscore", "ported/xr_qi",
@@ -241,12 +256,18 @@ def main():
                 "ARCH=arm64",
                 "LLVM=1",
                 "LLVM_IAS=1",
-                "KCFLAGS=-mgeneral-regs-only",
+                f"NOSTDINC_FLAGS={nostdinc_str}",
+                "KCFLAGS=-mgeneral-regs-only -Wno-error",
                 "KBUILD_MODPOST_WARN=1",
                 f"KBUILD_EXTRA_SYMBOLS={' '.join(str(s) for s in symvers_chain)}",
                 "modules",
             ]
-            res = subprocess.run(cmd, env=make_env, capture_output=True, text=True)
+            try:
+                res = subprocess.run(cmd, env=make_env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=180)
+            except subprocess.TimeoutExpired:
+                manifest["failed"].append({"module": rel, "ko": f"{mod_name}.ko", "rc": -1, "tail": "TIMEOUT 180s"})
+                print(f"[TIMEOUT] {rel} ({mod_name}.ko)", flush=True)
+                continue
             log_path = log_dir / f"{mod_name}.log"
             log_path.write_text(res.stdout + "\n" + res.stderr)
             ko_path = mdir / f"{mod_name}.ko"
@@ -259,11 +280,11 @@ def main():
                     shutil.copy2(msym, saved_sym)
                     symvers_chain.append(saved_sym)
                 manifest["built"].append({"module": rel, "ko": f"{mod_name}.ko", "size": dst_ko.stat().st_size})
-                print(f"[PASS] {rel} -> {mod_name}.ko ({dst_ko.stat().st_size} B)")
+                print(f"[PASS] {rel} -> {mod_name}.ko ({dst_ko.stat().st_size} B)", flush=True)
             else:
                 tail = "\n".join((res.stderr or res.stdout).splitlines()[-12:])
                 manifest["failed"].append({"module": rel, "ko": f"{mod_name}.ko", "rc": res.returncode, "tail": tail})
-                print(f"[FAIL] {rel} ({mod_name}.ko) rc={res.returncode}")
+                print(f"[FAIL] {rel} ({mod_name}.ko) rc={res.returncode}", flush=True)
 
     (out_dir / "dcm_build_manifest.json").write_text(json.dumps(manifest, indent=2))
     print(f"DCM SUMMARY: built={len(manifest['built'])}, failed={len(manifest['failed'])}, skipped={len(manifest['skipped'])}")
