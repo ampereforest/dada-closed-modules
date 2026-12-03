@@ -265,7 +265,7 @@ static int qts_bus_get(struct qts_data *qts_data)
 	if (qts_data->bus_type == QTS_BUS_TYPE_I2C)
 		dev = qts_data->client->adapter->dev.parent;
 	else
-		dev = qts_data->spi->master->dev.parent;
+		dev = qts_data->spi->controller->dev.parent;
 	mutex_lock(&qts_data->qts_clk_io_ctrl_mutex);
 	rc = pm_runtime_get_sync(dev);
 	if (rc >= 0 &&  qts_data->core_clk != NULL &&
@@ -283,7 +283,7 @@ static void qts_bus_put(struct qts_data *qts_data)
 	if (qts_data->bus_type == QTS_BUS_TYPE_I2C)
 		dev = qts_data->client->adapter->dev.parent;
 	else
-		dev = qts_data->spi->master->dev.parent;
+		dev = qts_data->spi->controller->dev.parent;
 	mutex_lock(&qts_data->qts_clk_io_ctrl_mutex);
 	if (qts_data->core_clk != NULL && qts_data->iface_clk != NULL)
 		qts_clk_disable_unprepare(qts_data);

@@ -1132,7 +1132,7 @@ void syna_dev_reflash_startup(struct syna_tcm *tcm, bool force_reflash)
 
 	tcm_dev = tcm->tcm_dev;
 #ifdef TOUCH_SENSORHUB_SUPPORT_QCOM
-	retval = pm_runtime_get_sync(spi->master->dev.parent);
+	retval = pm_runtime_get_sync(spi->controller->dev.parent);
 	if (retval < 0) {
 		LOGE("Fail to failed to get sync, retval = %d\n", retval);
 	} else {
@@ -1209,7 +1209,7 @@ exit:
 
 	pm_relax(&tcm->pdev->dev);
 #ifdef TOUCH_SENSORHUB_SUPPORT_QCOM
-	retval = pm_runtime_put_sync(spi->master->dev.parent);
+	retval = pm_runtime_put_sync(spi->controller->dev.parent);
 	if (retval < 0) {
 		LOGE("Fail to failed to put sync, retval = %d\n", retval);
 	} else {

@@ -10,7 +10,7 @@ static struct fp_device *fp_dev MIFP_SEC(2);
 
 static void fp_intr2_work_func(struct work_struct *work)
 {
-	if (fp_dev->position.SLOT_MAP == 0 && gpio_get_value(fp_dev->intr2_gpio) == 1) {
+	if (fp_dev->position.SLOT_MAP == 0 && !fp_dev->sysfs_intr2 && gpio_get_value(fp_dev->intr2_gpio) == 1) {
 		fp_local_time_printk("input_event: intr2 output low");
 		pinctrl_select_state(fp_dev->pinctrl, fp_dev->pins_reset_low);
 	}
@@ -35,7 +35,7 @@ static void xiaomifp_intr2_operation(int SLOT_CUR, int code)
 	}
 
 	if (code == SYN_REPORT) {
-		if (TRACKING_ID > 0) {
+		if (TRACKING_ID >= 0) {
 			if (Touch_X > fp_dev->position.x1 &&  Touch_X < fp_dev->position.x2
 				&& Touch_Y > fp_dev->position.y1 && Touch_Y < fp_dev->position.y2) {
 				SET_BIT(fp_dev->position.SLOT_MAP, SLOT_CUR);
@@ -54,7 +54,8 @@ static void xiaomifp_input_event(struct input_handle *handle,
 {
 	if (type == EV_ABS) {
 		if (code == ABS_MT_SLOT) {
-			fp_dev->position.SLOT_CUR = value;
+			if (value >= 0 && value < 32)
+				fp_dev->position.SLOT_CUR = value;
 		} else {
 			if (code == ABS_MT_POSITION_X) {
 				fp_dev->position.touch_x[fp_dev->position.SLOT_CUR] = (value/100);
@@ -141,7 +142,7 @@ static struct input_handler xiaomifp_input_handler = {
 
 int xiaomifp_evdev_init(struct fp_device *_fp_dev)
 {
-	int ret;
+	int ret, i;
 	fp_dev = _fp_dev;
 	ret = input_register_handler(&xiaomifp_input_handler);
 	if (ret == 0) {
@@ -154,7 +155,8 @@ int xiaomifp_evdev_init(struct fp_device *_fp_dev)
 	fp_dev->position.y2 = fp_dev->position.location[3];
 	fp_dev->position.SLOT_MAP = 0;
 	fp_dev->position.SLOT_CUR = 0;
-	memset(fp_dev->position.TRACKING_ID, 0, sizeof(int) * 32);
+	for (i = 0; i < 32; i++)
+		fp_dev->position.TRACKING_ID[i] = -1;
 	memset(fp_dev->position.touch_x, 0, sizeof(int) * 32);
 	memset(fp_dev->position.touch_y, 0, sizeof(int) * 32);
 	INIT_WORK(&fp_dev->intr2_work, fp_intr2_work_func);
@@ -165,6 +167,7 @@ int xiaomifp_evdev_init(struct fp_device *_fp_dev)
 void xiaomifp_evdev_remove(void)
 {
 	input_unregister_handler(&xiaomifp_input_handler);
+	cancel_work_sync(&fp_dev->intr2_work);
 	gpio_free(fp_dev->intr2_gpio);
 	fp_dev->position.reqIntr2 = 0;
 }

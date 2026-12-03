@@ -331,12 +331,20 @@ static int enable_intr2_report(struct fp_device *fp_dev)
 
 static void disable_intr2_report(struct fp_device *fp_dev)
 {
+	int i;
 	fp_dev->position.enable = false;
 	fp_dev->position.SLOT_MAP = 0;
 	fp_dev->position.SLOT_CUR = 0;
-	memset(fp_dev->position.TRACKING_ID, 0, sizeof(int) * 32);
+	fp_dev->sysfs_intr2 = 0;
+	for (i = 0; i < 32; i++)
+		fp_dev->position.TRACKING_ID[i] = -1;
 	memset(fp_dev->position.touch_x, 0, sizeof(int) * 32);
 	memset(fp_dev->position.touch_y, 0, sizeof(int) * 32);
+	cancel_work_sync(&fp_dev->intr2_work);
+	if (fp_dev->position.reqIntr2 && gpio_get_value(fp_dev->intr2_gpio) == 1) {
+		fp_local_time_printk("disable_intr2: intr2 output low");
+		pinctrl_select_state(fp_dev->pinctrl, fp_dev->pins_reset_low);
+	}
 }
 
 static int setup_ipc_irq(struct fp_device *fp_dev)
@@ -539,9 +547,11 @@ static ssize_t set_intr2_fd(struct device *dev,
 	dev_info(fp_dev->device, "%s -> %s\n", __func__, buf);
 
 	if (!strncmp(buf, "0", strlen("0"))) {
+		fp_dev->sysfs_intr2 = 0;
 		fp_local_time_printk("sysfs: set intr2 low");
 		pinctrl_select_state(fp_dev->pinctrl, fp_dev->pins_reset_low);
 	} else if (!strncmp(buf, "1", strlen("1"))) {
+		fp_dev->sysfs_intr2 = 1;
 		fp_local_time_printk("sysfs: set intr2 high");
 		pinctrl_select_state(fp_dev->pinctrl, fp_dev->pins_reset_high);
 	} else {
@@ -1514,6 +1524,7 @@ static int fp_probe(struct platform_device *driver_device)
 	fp_dev->wait_finger_down = false;
 	fp_dev->fp_netlink_enabled = 0;
 	fp_dev->fingerdown = 0;
+	fp_dev->sysfs_intr2 = 0;
 	fp_dev->irq_request = false;
 	fp_dev->driver_device = driver_device;
 	fp_dev->intr2_side_config = 0;
@@ -1686,9 +1697,9 @@ err_dts:
 }
 
 #ifdef CONFIG_FP_MTK_PLATFORM
-static int fp_remove(struct spi_device *driver_device)
+static void fp_remove(struct spi_device *driver_device)
 #else
-static int fp_remove(struct platform_device *driver_device)
+static void fp_remove(struct platform_device *driver_device)
 #endif
 {
 	struct fp_device *fp_dev = &fp;
@@ -1754,7 +1765,6 @@ static int fp_remove(struct platform_device *driver_device)
 	xiaomifp_evdev_remove();
 #endif
 	FUNC_EXIT();
-	return 0;
 }
 
 #ifdef FP_ULTRA_QCOM

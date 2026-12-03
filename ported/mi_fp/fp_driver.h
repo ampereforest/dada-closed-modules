@@ -236,6 +236,7 @@ struct fp_device {
 	int  fp_netlink_enabled;
 	int  fp_poll_have_data;
 	int  fingerdown;
+	int  sysfs_intr2;
 	wait_queue_head_t fp_wait_queue;
 	u_int32_t rst_high_delay;
 	u_int32_t rst_low_delay;

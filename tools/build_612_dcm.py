@@ -26,6 +26,9 @@ DEFAULT_MODULES = [
     "ported/plat_common",
     "ported/bootinfo",
     "ported/miev",
+    "ported/mi_fp",
+    "ported/xiaomi_touch",
+    "ported/synaptics_tcm2",
     "ported/binder_gki",
     "ported/millet_core",
     "ported/millet_pkg",
@@ -127,13 +130,29 @@ def eval_bazel_expr(node, mod_dir: Path):
 
 def parse_ddk_modules(bazel_path: Path):
     tree = ast.parse(bazel_path.read_text(errors="replace"))
+    hdr_includes = []
     mods = []
     for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "ddk_module":
-            info = {}
-            for kw in node.keywords:
-                info[kw.arg] = eval_bazel_expr(kw.value, bazel_path.parent)
-            mods.append(info)
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            if node.func.id == "ddk_headers":
+                for kw in node.keywords:
+                    if kw.arg == "includes":
+                        vals = eval_bazel_expr(kw.value, bazel_path.parent) or []
+                        for v in vals:
+                            if isinstance(v, str) and v != "." and v not in hdr_includes:
+                                hdr_includes.append(v)
+            elif node.func.id == "ddk_module":
+                info = {}
+                for kw in node.keywords:
+                    info[kw.arg] = eval_bazel_expr(kw.value, bazel_path.parent)
+                mods.append(info)
+    if hdr_includes:
+        for info in mods:
+            cur = list(info.get("includes") or [])
+            for inc in hdr_includes:
+                if inc not in cur:
+                    cur.append(inc)
+            info["includes"] = cur
     return mods
 
 

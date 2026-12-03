@@ -2108,7 +2108,7 @@ int syna_cdev_create(struct syna_tcm *tcm,
 	struct class *device_class = NULL;
 	struct device *device = NULL;
 	/* HACK (naming only): the stock link puts a zero-size `init_completion.__key` of another unit on this address and compare_ko names it after that symbol */
-	static int cdev_major_num __asm__("init_completion.__key");
+	static int cdev_major_num;
 
 	syna_pal_mem_set(&g_cdev_data, 0x00, sizeof(struct syna_cdev_data));
 

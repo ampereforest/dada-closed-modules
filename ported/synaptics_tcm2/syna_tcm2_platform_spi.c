@@ -665,7 +665,7 @@ static int syna_spi_read(struct syna_hw_interface *hw_if,
 	syna_pal_mutex_lock(&bus->io_mutex);
 /*#ifdef TOUCH_SENSORHUB_SUPPORT*/
 #if 0
-	retval = pm_runtime_get_sync(spi->master->dev.parent);
+	retval = pm_runtime_get_sync(spi->controller->dev.parent);
 	if (retval < 0) {
 		LOGE("Fail to failed to get sync, retval = %d\n", retval);
 	}
@@ -758,7 +758,7 @@ exit:
 	pm_relax(&syna_spi_device->dev);
 /*#ifdef TOUCH_SENSORHUB_SUPPORT*/
 #if 0
-	retval = pm_runtime_put_sync(spi->master->dev.parent);
+	retval = pm_runtime_put_sync(spi->controller->dev.parent);
 	if (retval < 0) {
 		LOGE("Fail to failed to put sync, retval = %d\n", retval);
 	}
@@ -810,7 +810,7 @@ static int syna_spi_write(struct syna_hw_interface *hw_if,
 	syna_pal_mutex_lock(&bus->io_mutex);
 /*#ifdef TOUCH_SENSORHUB_SUPPORT*/
 #if 0
-	retval = pm_runtime_get_sync(spi->master->dev.parent);
+	retval = pm_runtime_get_sync(spi->controller->dev.parent);
 	if (retval < 0) {
 		LOGE("Fail to failed to get sync, retval = %d\n", retval);
 	}
@@ -884,7 +884,7 @@ exit:
 	pm_relax(&syna_spi_device->dev);
 /*#ifdef TOUCH_SENSORHUB_SUPPORT*/
 #if 0
-	retval = pm_runtime_put_sync(spi->master->dev.parent);
+	retval = pm_runtime_put_sync(spi->controller->dev.parent);
 	if (retval < 0) {
 		LOGE("Fail to failed to put sync, retval = %d\n", retval);
 	}
@@ -1386,7 +1386,7 @@ static int syna_spi_probe(struct spi_device *spi)
 	struct syna_hw_bus_data *bus = &syna_spi_hw_if.bdata_io;
 	struct syna_hw_pct_data *pct = &syna_spi_hw_if.bdata_pct;
 
-	if (spi->master->flags & SPI_MASTER_HALF_DUPLEX) {
+	if (spi->controller->flags & SPI_CONTROLLER_HALF_DUPLEX) {
 		LOGE("Full duplex not supported by host\n");
 		return -EIO;
 	}
