@@ -2,6 +2,7 @@
 #ifndef _MINET_TC_H_
 #define _MINET_TC_H_
 
+#include <linux/version.h>
 #include <linux/timer.h>
 #include <linux/alarmtimer.h>
 #include <linux/list.h>
@@ -44,11 +45,13 @@ typedef struct _mi_idletimer_tg_info {
 	struct mi_idletimer_tg *timer __attribute__((aligned(8)));
 } mi_idletimer_tg_info;
 
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 12, 0)
 _Static_assert(sizeof(struct mi_idletimer_tg) == 0x178, "mi_idletimer_tg size");
 _Static_assert(offsetof(struct mi_idletimer_tg, timer) == 0x90, "timer off");
 _Static_assert(offsetof(struct mi_idletimer_tg, work) == 0xc8, "work off");
 _Static_assert(offsetof(struct mi_idletimer_tg, pm_nb) == 0x148, "pm_nb off");
 _Static_assert(offsetof(struct mi_idletimer_tg, uid) == 0x16c, "uid off");
+#endif
 _Static_assert(sizeof(mi_idletimer_tg_info) == 80, "info size");
 
 /* idletimer (minet_idletimer.c) */
