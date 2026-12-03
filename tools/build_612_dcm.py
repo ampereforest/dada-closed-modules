@@ -29,8 +29,8 @@ DEFAULT_MODULES = [
     "ported/mi_fp",
     "ported/xiaomi_touch",
     "ported/synaptics_tcm2",
+    "ported/millet_core",  # Exports millet_binder_switch and millet_debug for binder_gki.
     "ported/binder_gki",
-    "ported/millet_core",
     "ported/millet_pkg",
     "ported/minet",
     "ported/miscore",
